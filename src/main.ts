@@ -9,7 +9,7 @@ type Custom = { id: string; icon: string; title: string; body: string }
 type Settings = { ai: AiId; theme: 'dark' | 'light'; order: string[]; favs: string[] }
 type Tpl = { id: string; icon: string; title: string; sub: string; fields: Field[]; body: string; custom: boolean }
 
-let ui: Lang = 'ja'
+let ui: Lang = 'en'
 let t: Dict = dict.ja
 let S: Settings = { ai: 'grok', theme: 'dark', order: [], favs: [] }
 let C: Custom[] = []
@@ -314,7 +314,7 @@ function route() {
   if (s) S = { ...S, ...s }
   if (Array.isArray(c)) C = c
   const q = new URLSearchParams(location.search).get('lang')
-  setLang(q === 'en' || q === 'ja' ? q : l ?? 'ja')
+  setLang(q === 'en' || q === 'ja' ? q : l ?? 'en')
   applyTheme()
   route()
   void askPersist()
